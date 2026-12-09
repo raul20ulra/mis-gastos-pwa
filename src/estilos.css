@@ -1,0 +1,154 @@
+@import "tailwindcss";
+/* Tokens de marca en tailwind-tokens.css. Aquí solo se añaden los semánticos. */
+@import "./tailwind-tokens.css";
+
+/* ---------------------------------------------------------------
+   Tema de la app: tokens semánticos (cambian con Tono y Apariencia).
+   Valores por defecto = Cielo claro (los colores de rsadesign.net).
+   Contraste comprobado (AA): acento/blanco ≥ 6:1, tinta-2/fondo ≥ 8:1,
+   pastel/negro ≥ 10:1 y borde de campo ≥ 3:1 (WCAG 1.4.11).
+   --------------------------------------------------------------- */
+@theme {
+  --color-fondo: #eef7fb;
+  --color-superficie: #ffffff;
+  --color-superficie-2: #e3f1f7;
+  --color-linea: #d3e4ec;
+  --color-linea-campo: #76828f;
+  --color-tinta: #0b0f14;
+  --color-tinta-2: #3d4a59;
+  --color-acento: #356782;
+  --color-sobre-acento: #ffffff;
+  --color-suave: #b0deee;
+  --color-ok: #1f7a3d;
+  --color-error: #c0322b;
+  --color-pista: rgba(118, 118, 128, 0.14);
+  --color-pista-sel: #ffffff;
+  --shadow-tarjeta: 0 1px 2px rgba(11, 15, 20, 0.04), 0 8px 24px rgba(11, 15, 20, 0.06);
+}
+
+/* Tonos pastel (modo claro). --t-pastel es el acento que se usa en modo oscuro. */
+:root,
+:root[data-tono="cielo"] {
+  --t-pastel: #b0deee;
+}
+:root[data-tono="lavanda"] {
+  --color-fondo: #f4f2fb;
+  --color-superficie-2: #ebe7f7;
+  --color-linea: #dcd6ee;
+  --color-acento: #5b4b9e;
+  --color-suave: #ddd5f5;
+  --t-pastel: #cfc4f5;
+}
+:root[data-tono="menta"] {
+  --color-fondo: #eef8f3;
+  --color-superficie-2: #e1f2e9;
+  --color-linea: #cfe5d9;
+  --color-acento: #2c6e55;
+  --color-suave: #c4ead6;
+  --t-pastel: #b5e6cc;
+}
+:root[data-tono="melocoton"] {
+  --color-fondo: #fcf3ee;
+  --color-superficie-2: #f8e6dc;
+  --color-linea: #efd8cb;
+  --color-acento: #9a4a2e;
+  --color-suave: #f7d5c4;
+  --t-pastel: #f5c9b3;
+}
+:root[data-tono="rosa"] {
+  --color-fondo: #fcf1f5;
+  --color-superficie-2: #f7e3eb;
+  --color-linea: #eed3de;
+  --color-acento: #94405f;
+  --color-suave: #f5cddd;
+  --t-pastel: #f2bcd1;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Modo oscuro: base de la marca (negro y grises) con el acento pastel del tono. */
+:root[data-modo="oscuro"] {
+  color-scheme: dark;
+  --color-fondo: #0b0f14;
+  --color-superficie: #141c27;
+  --color-superficie-2: #223042;
+  --color-linea: #2c3a4c;
+  --color-linea-campo: #6485a0;
+  --color-tinta: #ffffff;
+  --color-tinta-2: #b9c8d6;
+  --color-acento: var(--t-pastel);
+  --color-sobre-acento: #0b0f14;
+  --color-suave: color-mix(in srgb, var(--t-pastel) 24%, #141c27);
+  --color-ok: #34c759;
+  --color-error: #ff6b61;
+  --color-pista: rgba(118, 118, 128, 0.24);
+  --color-pista-sel: #3a4a5e;
+  --shadow-tarjeta: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-modo="auto"] {
+    color-scheme: dark;
+    --color-fondo: #0b0f14;
+    --color-superficie: #141c27;
+    --color-superficie-2: #223042;
+    --color-linea: #2c3a4c;
+    --color-linea-campo: #6485a0;
+    --color-tinta: #ffffff;
+    --color-tinta-2: #b9c8d6;
+    --color-acento: var(--t-pastel);
+    --color-sobre-acento: #0b0f14;
+    --color-suave: color-mix(in srgb, var(--t-pastel) 24%, #141c27);
+    --color-ok: #34c759;
+    --color-error: #ff6b61;
+    --color-pista: rgba(118, 118, 128, 0.24);
+    --color-pista-sel: #3a4a5e;
+    --shadow-tarjeta: none;
+  }
+}
+
+html,
+body {
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cristal (barra de pestañas y tarjeta de acceso): translúcido como en iOS. */
+@utility cristal {
+  background: color-mix(in srgb, var(--color-superficie) 72%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Pulsación tipo iOS: se hunde un poco (solo transform). */
+@utility pulsar {
+  transition: transform 160ms var(--ease-salida), background-color 160ms;
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Entrada suave de tarjetas (la reducción de movimiento la anula más abajo) */
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.entra {
+  animation: entra 280ms var(--ease-salida) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
